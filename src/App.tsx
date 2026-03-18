@@ -187,7 +187,7 @@ export default function App() {
   };
 
   const handleSubmitScore = async () => {
-    if (isSubmittingScore || scoreSubmitted) return;
+    if (isSubmittingScore || scoreSubmitted || score <= 0) return;
 
     try {
       setIsSubmittingScore(true);
@@ -202,10 +202,6 @@ export default function App() {
       setIsSubmittingScore(false);
     }
   };
-
-  useEffect(() => {
-    loadLeaderboard();
-  }, [loadLeaderboard]);
 
   useEffect(() => {
     if (gameState === 'GAMEOVER') {
@@ -381,44 +377,6 @@ export default function App() {
             >
               Begin
             </button>
-
-            <div className="w-full max-w-sm mt-12">
-              <div className="flex items-center justify-between mb-3">
-                <span className="text-[10px] uppercase tracking-[0.25em] text-white/40">
-                  Global Top 100
-                </span>
-                <span className="text-[10px] uppercase tracking-[0.25em] text-white/25">
-                  Name / Score
-                </span>
-              </div>
-
-              <div className="max-h-48 overflow-y-auto rounded-3xl border border-white/10 bg-white/5">
-                {leaderboard.length === 0 ? (
-                  <div className="p-6 text-center text-white/40 text-sm">
-                    No scores yet
-                  </div>
-                ) : (
-                  <div className="divide-y divide-white/5">
-                    {leaderboard.slice(0, 10).map((entry, index) => (
-                      <div
-                        key={entry.id}
-                        className="grid grid-cols-[56px_1fr_auto] items-center gap-3 px-4 py-3"
-                      >
-                        <span className="text-sm text-white/40 tabular-nums">
-                          #{index + 1}
-                        </span>
-                        <span className="text-sm font-medium truncate text-white">
-                          {entry.name}
-                        </span>
-                        <span className="text-sm tabular-nums text-white/80">
-                          {entry.score}
-                        </span>
-                      </div>
-                    ))}
-                  </div>
-                )}
-              </div>
-            </div>
           </motion.div>
         )}
 
@@ -459,7 +417,7 @@ export default function App() {
                 />
                 <button
                   onClick={handleSubmitScore}
-                  disabled={isSubmittingScore || scoreSubmitted || playerName.trim().length < 2}
+                  disabled={isSubmittingScore || scoreSubmitted || playerName.trim().length < 2 || score <= 0}
                   className="px-5 py-3 bg-white text-black rounded-2xl font-semibold disabled:opacity-50 w-full sm:w-auto"
                 >
                   {scoreSubmitted ? 'Done' : isSubmittingScore ? 'Saving...' : 'Submit'}

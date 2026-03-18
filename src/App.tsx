@@ -292,22 +292,20 @@ export default function App() {
 
   // Handle Global Click/Touch
   useEffect(() => {
-    const handleGlobalInput = (e: MouseEvent | TouchEvent) => {
-      if ((e.target as HTMLElement).closest('button')) return;
-      if ((e.target as HTMLElement).closest('input')) return;
+  const handleGlobalInput = (e: PointerEvent) => {
+    if ((e.target as HTMLElement).closest('button')) return;
+    if ((e.target as HTMLElement).closest('input')) return;
 
-      if (gameState === 'PLAYING') {
-        handleInput();
-      }
-    };
+    if (gameState === 'PLAYING') {
+      handleInput();
+    }
+  };
 
-    window.addEventListener('mousedown', handleGlobalInput);
-    window.addEventListener('touchstart', handleGlobalInput);
-    return () => {
-      window.removeEventListener('mousedown', handleGlobalInput);
-      window.removeEventListener('touchstart', handleGlobalInput);
-    };
-  }, [gameState, handleInput]);
+  window.addEventListener('pointerdown', handleGlobalInput);
+  return () => {
+    window.removeEventListener('pointerdown', handleGlobalInput);
+  };
+}, [gameState, handleInput]);
 
   return (
     <div
@@ -316,10 +314,13 @@ export default function App() {
     >
       {/* Canvas Layer */}
       <canvas
-        ref={canvasRef}
-        className="absolute inset-0 w-full h-full"
-        style={{ cursor: gameState === 'PLAYING' ? 'pointer' : 'default' }}
-      />
+  ref={canvasRef}
+  className="absolute inset-0 w-full h-full"
+  style={{
+    cursor: gameState === 'PLAYING' ? 'pointer' : 'default',
+    touchAction: 'manipulation',
+  }}
+/>
 
       {/* UI Overlay */}
       <div className="relative z-10 flex flex-col items-center pointer-events-none w-full px-4">
